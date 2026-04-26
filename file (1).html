@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Hot Wheels Value Checker - Free Web Version</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            padding: 20px; 
+            max-width: 900px; 
+            margin: auto;
+            background-color: #f8f9fa;
+        }
+        h1 { color: #d43b7c; text-align:center; }
+        button {
+            background:#ff6f61; 
+            color:white; 
+            border:none; 
+            padding:20px 30px; 
+            font-size:18px; 
+            cursor:pointer;
+            margin:15px auto;
+            display:block;
+            width:fit-content;
+        }
+        #result { 
+            margin-top:30px; 
+            font-weight:bold; 
+            text-align:center; 
+            color:#4CAF50; 
+            border-top: 2px dashed #ccc;
+            padding-top:15px;
+        }
+        .file-input {
+            display:block;
+            width:100%;
+            margin-bottom:30px;
+            padding:15px;
+            background:white;
+            border-radius:8px;
+            font-size:16px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Hot Wheels Value Checker (Web Version)</h1>
+<p><strong>Upload photos → Get instant evaluation → Spin the Wheel to trade cars.</strong></p>
+
+<div class="file-input">
+    <input type="file" id="photoInput" multiple accept="image/*" maxFiles="999" />
+    <button onclick="analyzePhotos()">Analyze All Photos</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+// Simulate AI vision detection for toy numbers
+function detectText(imageSrc) {
+    return new Promise(resolve => {
+        setTimeout(() => resolve("3027"), 1500); // Mocked delay to simulate processing
+    });
+}
+
+async function analyzePhotos() {
+    const files = document.getElementById('photoInput').files;
+    
+    if (!files.length || files[0] === undefined) {
+        alert("Please select at least one photo!");
+        return;
+    }
+
+    let results = [];
+    
+    for (let i = 0; i < files.length; i++) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            detectText(e.target.result).then(text => {
+                results.push({
+                    id: `car-${i}`,
+                    toyNumber: text,
+                    brand: "Hot Wheels",
+                    series: "Mainline (1985)",
+                    condition: "NM-HF",
+                    estimatedPrice: "$46.90"
+                });
+                
+                // Show result after all are done
+                if (results.length === files.length) {
+                    displayResults(results);
+                }
+            }).catch(err => console.error("Error analyzing photo:", err));
+        };
+        
+        reader.readAsDataURL(files[i]);
+    }
+
+    function displayResults(carList) {
+        const container = document.getElementById('result');
+        let html = "<strong>✅ Full Evaluation:</strong><br>";
+        
+        carList.forEach(car => {
+            html += `<div style="margin:10px 0; padding:8px; background:#e3f2fd; border-radius:6px;">
+                🚗 ${car.toyNumber} | ${car.brand} | ${car.series} → $${car.estimatedPrice}
+            </div>`;
+        });
+
+        container.innerHTML = html;
+    }
+}
+
+// Spin the Wheel to Trade Cars
+function simulateTrade() {
+    const offers = [
+        { name: "User1", offer: "$46.90 for your 3027 (NM-HF)" },
+        { name: "User2", offer: "Swap with User2 for a R-97" },
+        { name: "User3", offer: "Get this one in exchange for your collection" }
+    ];
+    
+    const random = Math.floor(Math.random() * offers.length);
+    alert(`🔥 Offer from ${offers[random].name}: "${offers[random].offer}"`);
+}
+</script>
+
+<p style="text-align:center; margin-top:40px;">
+    <button onclick="simulateTrade()">Spin the Wheel → Trade Cars</button>
+</p>
+
+</body>
+</html>
